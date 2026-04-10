@@ -1,0 +1,42 @@
+[
+  {
+    "id": "profit_by_year",
+    "question": "Show total profit by year",
+    "expect": {
+      "metric_keywords": ["profit"],
+      "groupby_keywords": ["year"]
+    }
+  },
+  {
+    "id": "revenue_by_region",
+    "question": "Compare total revenue by region",
+    "expect": {
+      "metric_keywords": ["revenue", "sales"],
+      "groupby_keywords": ["region", "country", "market"]
+    }
+  },
+  {
+    "id": "top_products",
+    "question": "Top 10 products by revenue",
+    "expect": {
+      "metric_keywords": ["revenue", "sales"],
+      "groupby_keywords": ["product", "sku"]
+    }
+  },
+  {
+    "id": "late_risk_monthly",
+    "question": "Monthly late risk trend from 2022 to 2024",
+    "expect": {
+      "metric_keywords": ["late_risk", "late"],
+      "groupby_keywords": ["month", "date"]
+    }
+  },
+  {
+    "id": "order_frequency_customer",
+    "question": "Order frequency by customer segment",
+    "expect": {
+      "metric_keywords": ["order_frequency", "count"],
+      "groupby_keywords": ["customer"]
+    }
+  }
+]

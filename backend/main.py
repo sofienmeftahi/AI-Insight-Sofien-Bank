@@ -1,9 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
 
-from api import analytics_router, auth_router, chat_router, health_router
+load_dotenv()
 
-app = FastAPI(title="Logistics Autonomous Analytics Agent")
+from api import auth_router, chat_router, health_router, ml_router
+
+app = FastAPI(title="Amen Bank AI Analytics Agent")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -14,6 +17,8 @@ app.add_middleware(
         "http://localhost:5175",
         "http://127.0.0.1:5175",
     ],
+    # Include [::1] so browsers that use IPv6 for "localhost" still get CORS (avoids "Failed to fetch" on some Windows setups).
+    allow_origin_regex=r"https?://(\[::1\]|localhost|127\.0\.0\.1)(:\d+)?",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -21,5 +26,9 @@ app.add_middleware(
 
 app.include_router(health_router)
 app.include_router(chat_router)
-app.include_router(analytics_router)
 app.include_router(auth_router)
+app.include_router(ml_router)
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8041)

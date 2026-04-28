@@ -1,8 +1,9 @@
-fastapi
-uvicorn[standard]
-pyodbc
-python-dotenv
-openai
-google-genai
-requests
-passlib[bcrypt]
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+python-dotenv>=1.0.0
+openai>=1.0.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.6
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pyodbc>=5.0.0

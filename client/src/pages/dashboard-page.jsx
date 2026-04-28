@@ -1,26 +1,30 @@
 import { Activity } from 'lucide-react'
 
 export function StaticDashboardPage() {
+  const embedUrl = (import.meta.env.VITE_POWERBI_EMBED_URL || '').trim()
+  const src = embedUrl || 'https://app.powerbi.com/view?r=eyJrIjoiZGVtby1lbWJlZC1yZXBvcnQiLCJ0IjoiZGVmYXVsdCJ9'
   return (
-    <section className="page-fade rounded-3xl border border-cyan-500/20 bg-slate-900/70 p-6 shadow-glow backdrop-blur">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">Dashboard</p>
-          <h1 className="mt-1 text-2xl font-semibold text-slate-100">Power BI Operations View</h1>
+    <section className="page-fade">
+      <div className="amen-glass-pro overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/5 px-6 py-5">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">Strategic Overview</p>
+            <h1 className="mt-1 text-xl font-semibold text-white">Amen Bank Power BI</h1>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium text-slate-300 shadow-sm">
+            <Activity size={14} className="text-emerald-400" />
+            Live Analytics
+          </div>
         </div>
-        <div className="hidden items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2 text-xs text-slate-300 md:flex">
-          <Activity size={14} className="text-emerald-400" />
-          System status: Online
+        <div className="h-[78vh] bg-black/20">
+          <iframe
+            title="Amen Bank Power BI Dashboard"
+            src={src}
+            className="h-full w-full opacity-90 transition-opacity hover:opacity-100"
+            loading="lazy"
+            allowFullScreen
+          />
         </div>
-      </div>
-      <div className="h-[82vh] overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-        <iframe
-          title="Power BI Logistics Dashboard"
-          src="https://app.powerbi.com/view?r=eyJrIjoiZGVtby1lbWJlZC1yZXBvcnQiLCJ0IjoiZGVmYXVsdCJ9"
-          className="h-full w-full"
-          loading="lazy"
-          allowFullScreen
-        />
       </div>
     </section>
   )

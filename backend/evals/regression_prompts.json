@@ -1,42 +1,42 @@
 [
   {
-    "id": "profit_by_year",
-    "question": "Show total profit by year",
+    "id": "transaction_volume_by_month",
+    "question": "Total transaction volume by month",
     "expect": {
-      "metric_keywords": ["profit"],
-      "groupby_keywords": ["year"]
+      "metric_keywords": ["amount", "volume"],
+      "groupby_keywords": ["month"]
     }
   },
   {
-    "id": "revenue_by_region",
-    "question": "Compare total revenue by region",
+    "id": "approval_rate_by_type",
+    "question": "Approval rate by credit type",
     "expect": {
-      "metric_keywords": ["revenue", "sales"],
-      "groupby_keywords": ["region", "country", "market"]
+      "metric_keywords": ["rate", "approval"],
+      "groupby_keywords": ["type", "credit_type"]
     }
   },
   {
-    "id": "top_products",
-    "question": "Top 10 products by revenue",
+    "id": "top_agencies_credits",
+    "question": "Top 10 agencies by total credits amount",
     "expect": {
-      "metric_keywords": ["revenue", "sales"],
-      "groupby_keywords": ["product", "sku"]
+      "metric_keywords": ["amount", "total"],
+      "groupby_keywords": ["agency", "name"]
     }
   },
   {
-    "id": "late_risk_monthly",
-    "question": "Monthly late risk trend from 2022 to 2024",
+    "id": "balance_by_zone",
+    "question": "Compare total balance by zone",
     "expect": {
-      "metric_keywords": ["late_risk", "late"],
-      "groupby_keywords": ["month", "date"]
+      "metric_keywords": ["balance"],
+      "groupby_keywords": ["zone"]
     }
   },
   {
-    "id": "order_frequency_customer",
-    "question": "Order frequency by customer segment",
+    "id": "customer_income_segment",
+    "question": "Average customer income by segment",
     "expect": {
-      "metric_keywords": ["order_frequency", "count"],
-      "groupby_keywords": ["customer"]
+      "metric_keywords": ["income", "average"],
+      "groupby_keywords": ["segment"]
     }
   }
 ]

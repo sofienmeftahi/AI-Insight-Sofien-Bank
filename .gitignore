@@ -27,6 +27,11 @@ client/dist-ssr/
 backend/.env
 client/.env.local
 
+# Local SQLite databases (do not commit)
+backend/auth.db
+backend/*.db
+data/*.db
+
 # IDE
 .idea/
 .vscode/*
